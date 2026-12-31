@@ -19,6 +19,17 @@ Track nearby 4G/5G mobile antennas (ANFR Cartoradio open data) around home coord
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-antennes-france&category=integration)
 
+## Features
+
+- Nearby antennas count, 5G antennas count, nearest antenna distance (m), and operators count sensors
+- Config flow with home coordinates and search radius
+- 24-hour polling with `aiohttp.ClientTimeout(total=15)`
+
+## Prerequisites
+
+- Home Assistant 2025.8.0 or newer
+- Outbound access to `data.anfr.fr` (ANFR Cartoradio open data)
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
