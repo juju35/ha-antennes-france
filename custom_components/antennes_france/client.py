@@ -44,8 +44,10 @@ def summarize_antennas(records: list[dict[str, Any]], lat: float, lon: float) ->
 
 async def fetch_antennas(session: Any, lat: float, lon: float, radius_m: int = 1500) -> dict[str, Any]:
     """Query ANFR open data around coordinates."""
-    url = f"{ANFR_API_URL}?dataset=observatoire_2g_3g_4g&geofilter.distance={lat},{lon},{radius_m}&rows=100"
-    async with session.get(url, timeout=15) as resp:
+    import aiohttp
+
+    params = {"dataset": "observatoire_2g_3g_4g", "geofilter.distance": f"{lat},{lon},{radius_m}", "rows": 100}
+    async with session.get(ANFR_API_URL, params=params, timeout=aiohttp.ClientTimeout(total=15)) as resp:
         resp.raise_for_status()
         payload = await resp.json()
     return summarize_antennas(payload.get("records", []), lat, lon)
