@@ -1,0 +1,10 @@
+{
+  "entity": {
+    "sensor": {
+      "antennas_count": { "default": "mdi:antenna" },
+      "five_g_count": { "default": "mdi:signal-5g" },
+      "nearest_distance_m": { "default": "mdi:map-marker-distance" },
+      "operators_count": { "default": "mdi:sim" }
+    }
+  }
+}

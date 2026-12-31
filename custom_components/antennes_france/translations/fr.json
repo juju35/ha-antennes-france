@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Antennes Mobiles France",
+        "data": {
+          "latitude": "Latitude",
+          "longitude": "Longitude",
+          "radius_m": "Rayon (m)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "antennas_count": {
+        "name": "Antennes à proximité"
+      },
+      "five_g_count": {
+        "name": "Antennes 5G"
+      },
+      "nearest_distance_m": {
+        "name": "Antenne la plus proche"
+      },
+      "operators_count": {
+        "name": "Opérateurs présents"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "domain": "antennes_france",
+  "name": "Mobile Antennas France",
+  "codeowners": ["@juju35"],
+  "config_flow": true,
+  "documentation": "https://github.com/juju35/ha-antennes-france",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/juju35/ha-antennes-france/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
