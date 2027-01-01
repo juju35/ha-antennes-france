@@ -1,53 +1,112 @@
-"""ANFR Cartoradio open-data client and antenna summary."""
+"""Client of the open data of the ANFR: the mobile networks in service."""
 
 from __future__ import annotations
 
+import json
 from math import asin, cos, radians, sin, sqrt
 from typing import Any
 
-from .const import ANFR_API_URL
+import aiohttp
+
+from .const import API_URL, MAX_BYTES, MAX_PAGES, PAGE, TIMEOUT
 
 
-def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    """Great-circle distance in meters between two WGS84 coordinates."""
-    r = 6371000.0
-    dlat = radians(lat2 - lat1)
-    dlon = radians(lon2 - lon1)
+class ApiError(Exception):
+    """The service did not answer, or not with what was expected."""
+
+
+async def _read(session: aiohttp.ClientSession, url: str, params: Any = None) -> bytes:
+    """Read an answer, up to MAX_BYTES."""
+    try:
+        async with session.get(url, params=params, timeout=aiohttp.ClientTimeout(total=TIMEOUT)) as resp:
+            resp.raise_for_status()
+            body = bytearray()
+            async for chunk in resp.content.iter_chunked(65536):
+                body += chunk
+                if len(body) > MAX_BYTES:
+                    raise ApiError("The answer is too large")
+            return bytes(body)
+    except (aiohttp.ClientError, TimeoutError) as err:
+        raise ApiError(f"{type(err).__name__} from the service") from err
+
+
+async def _read_json(session: aiohttp.ClientSession, url: str, params: Any = None) -> dict[str, Any]:
+    try:
+        payload = json.loads(await _read(session, url, params))
+    except ValueError as err:
+        raise ApiError("The answer is not JSON") from err
+    if not isinstance(payload, dict):
+        raise ApiError("Unexpected answer")
+    return payload
+
+
+def distance_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Great-circle distance in metres."""
+    dlat, dlon = radians(lat2 - lat1), radians(lon2 - lon1)
     a = sin(dlat / 2) ** 2 + cos(radians(lat1)) * cos(radians(lat2)) * sin(dlon / 2) ** 2
-    return 2 * r * asin(sqrt(a))
+    return 2 * 6371000.0 * asin(sqrt(a))
 
 
-def summarize_antennas(records: list[dict[str, Any]], lat: float, lon: float) -> dict[str, Any]:
-    """Aggregate 4G/5G antennas, nearest distance, and distinct operators."""
-    if not records:
-        return {"antennas_count": 0, "five_g_count": 0, "nearest_distance_m": None, "operators_count": 0}
-    five_g = 0
+def _place(record: dict[str, Any]) -> tuple[float, float] | None:
+    """Latitude and longitude: the service gives them as a list, as text, or as a GeoJSON point."""
+    fields = record.get("fields") or {}
+    given = fields.get("coordonnees") or fields.get("coord")
+    if isinstance(given, str):
+        given = given.split(",")
+    if not given:
+        given = list(reversed((record.get("geometry") or {}).get("coordinates") or []))
+    try:
+        lat, lon = (float(v) for v in given)
+    except (TypeError, ValueError):
+        return None
+    return lat, lon
+
+
+def summarize(records: list[dict[str, Any]], lat: float, lon: float) -> dict[str, Any]:
+    """A record is a system of an operator on a site: the sites are counted once."""
+    sites: dict[Any, bool] = {}
     operators: set[str] = set()
     distances: list[float] = []
-    for rec in records:
-        fields = rec.get("fields", rec)
-        gen = str(fields.get("generation", "")).upper()
-        if "5G" in gen:
-            five_g += 1
-        if op := fields.get("adm_lb_nom") or fields.get("operator"):
-            operators.add(str(op))
-        coords = fields.get("coordonnees")
-        if isinstance(coords, (list, tuple)) and len(coords) == 2:
-            distances.append(haversine_m(lat, lon, float(coords[0]), float(coords[1])))
+    for record in records:
+        fields = record.get("fields") or {}
+        place = _place(record)
+        site = fields.get("sup_id") or place
+        if site is None:
+            continue
+        sites[site] = sites.get(site, False) or "5G" in str(fields.get("generation") or "").upper()
+        if operator := fields.get("adm_lb_nom"):
+            operators.add(str(operator).upper())
+        if place:
+            distances.append(distance_m(lat, lon, *place))
     return {
-        "antennas_count": len(records),
-        "five_g_count": five_g,
+        "antennas_count": len(sites),
+        "five_g_count": sum(sites.values()),
         "nearest_distance_m": round(min(distances)) if distances else None,
         "operators_count": len(operators),
     }
 
 
-async def fetch_antennas(session: Any, lat: float, lon: float, radius_m: int = 1500) -> dict[str, Any]:
-    """Query ANFR open data around coordinates."""
-    import aiohttp
-
-    params = {"dataset": "observatoire_2g_3g_4g", "geofilter.distance": f"{lat},{lon},{radius_m}", "rows": 100}
-    async with session.get(ANFR_API_URL, params=params, timeout=aiohttp.ClientTimeout(total=15)) as resp:
-        resp.raise_for_status()
-        payload = await resp.json()
-    return summarize_antennas(payload.get("records", []), lat, lon)
+async def fetch_antennas(session: aiohttp.ClientSession, lat: float, lon: float, radius: float) -> dict[str, Any]:
+    """The systems in service around a point, page after page."""
+    records: list[dict[str, Any]] = []
+    for page in range(MAX_PAGES):
+        payload = await _read_json(
+            session,
+            API_URL,
+            [
+                ("dataset", "observatoire_2g_3g_4g"),
+                ("geofilter.distance", f"{lat},{lon},{round(radius)}"),
+                # The status of 2G to 4G, then the one of 5G.
+                ("refine.statut", "En service"),
+                ("refine.statut", "Techniquement opérationnel"),
+                ("rows", str(PAGE)),
+                ("start", str(page * PAGE)),
+            ],
+        )
+        found = payload.get("records")
+        if not isinstance(found, list):
+            raise ApiError("Unexpected answer")
+        records += found
+        if len(found) < PAGE:
+            break
+    return summarize(records, lat, lon)

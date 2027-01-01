@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Mobile Antennas France",
+        "title": "Mobilantenner i Frankrike",
+        "description": "Punkten och radien att bevaka, högst {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_m": "Radius (m)"
+          "location": "Område"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Tjänsten svarar inte. Försök igen senare.",
+      "radius_too_large": "Radien är för stor: högst {max}."
+    },
+    "abort": {
+      "already_configured": "Redan konfigurerad"
     }
   },
   "entity": {
     "sensor": {
       "antennas_count": {
-        "name": "Nearby antennas"
+        "name": "Antennplatser"
       },
       "five_g_count": {
-        "name": "5G antennas"
+        "name": "5G-antennplatser"
       },
       "nearest_distance_m": {
-        "name": "Nearest antenna"
+        "name": "Närmaste antenn"
       },
       "operators_count": {
-        "name": "Operators present"
+        "name": "Operatörer"
       }
     }
   }

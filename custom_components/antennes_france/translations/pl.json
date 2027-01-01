@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Mobile Antennas France",
+        "title": "Anteny komórkowe we Francji",
+        "description": "Punkt i promień do obserwacji, najwyżej {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_m": "Radius (m)"
+          "location": "Obszar"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Usługa nie odpowiada. Spróbuj później.",
+      "radius_too_large": "Promień jest za duży: najwyżej {max}."
+    },
+    "abort": {
+      "already_configured": "Już skonfigurowano"
     }
   },
   "entity": {
     "sensor": {
       "antennas_count": {
-        "name": "Nearby antennas"
+        "name": "Lokalizacje anten"
       },
       "five_g_count": {
-        "name": "5G antennas"
+        "name": "Lokalizacje anten 5G"
       },
       "nearest_distance_m": {
-        "name": "Nearest antenna"
+        "name": "Najbliższa antena"
       },
       "operators_count": {
-        "name": "Operators present"
+        "name": "Operatorzy"
       }
     }
   }

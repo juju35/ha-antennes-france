@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Mobile Antennas France",
+        "title": "Mobilantenner i Frankrig",
+        "description": "Punktet og radiussen, der følges, højst {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_m": "Radius (m)"
+          "location": "Område"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Tjenesten svarer ikke. Prøv igen senere.",
+      "radius_too_large": "Radiussen er for stor: højst {max}."
+    },
+    "abort": {
+      "already_configured": "Allerede konfigureret"
     }
   },
   "entity": {
     "sensor": {
       "antennas_count": {
-        "name": "Nearby antennas"
+        "name": "Antennepladser"
       },
       "five_g_count": {
-        "name": "5G antennas"
+        "name": "5G-antennepladser"
       },
       "nearest_distance_m": {
-        "name": "Nearest antenna"
+        "name": "Nærmeste antenne"
       },
       "operators_count": {
-        "name": "Operators present"
+        "name": "Operatører"
       }
     }
   }

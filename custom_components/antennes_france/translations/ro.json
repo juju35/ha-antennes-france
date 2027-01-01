@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Mobile Antennas France",
+        "title": "Antene mobile în Franța",
+        "description": "Punctul și raza de urmărit, cel mult {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_m": "Radius (m)"
+          "location": "Zonă"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Serviciul nu răspunde. Încercați mai târziu.",
+      "radius_too_large": "Raza este prea mare: cel mult {max}."
+    },
+    "abort": {
+      "already_configured": "Deja configurat"
     }
   },
   "entity": {
     "sensor": {
       "antennas_count": {
-        "name": "Nearby antennas"
+        "name": "Amplasamente de antene"
       },
       "five_g_count": {
-        "name": "5G antennas"
+        "name": "Amplasamente de antene 5G"
       },
       "nearest_distance_m": {
-        "name": "Nearest antenna"
+        "name": "Cea mai apropiată antenă"
       },
       "operators_count": {
-        "name": "Operators present"
+        "name": "Operatori"
       }
     }
   }

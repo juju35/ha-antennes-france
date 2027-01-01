@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Mobile Antennas France",
+        "title": "Mobilne antene v Franciji",
+        "description": "Točka in polmer za spremljanje, največ {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_m": "Radius (m)"
+          "location": "Območje"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Storitev se ne odziva. Poskusite pozneje.",
+      "radius_too_large": "Polmer je prevelik: največ {max}."
+    },
+    "abort": {
+      "already_configured": "Že nastavljeno"
     }
   },
   "entity": {
     "sensor": {
       "antennas_count": {
-        "name": "Nearby antennas"
+        "name": "Lokacije anten"
       },
       "five_g_count": {
-        "name": "5G antennas"
+        "name": "Lokacije anten 5G"
       },
       "nearest_distance_m": {
-        "name": "Nearest antenna"
+        "name": "Najbližja antena"
       },
       "operators_count": {
-        "name": "Operators present"
+        "name": "Operaterji"
       }
     }
   }

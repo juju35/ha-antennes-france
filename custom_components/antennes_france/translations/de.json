@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Mobile Antennas France",
+        "title": "Mobilfunkantennen in Frankreich",
+        "description": "Der Punkt und der Radius, höchstens {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_m": "Radius (m)"
+          "location": "Gebiet"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Der Dienst antwortet nicht. Versuche es später erneut.",
+      "radius_too_large": "Der Radius ist zu groß: höchstens {max}."
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet"
     }
   },
   "entity": {
     "sensor": {
       "antennas_count": {
-        "name": "Nearby antennas"
+        "name": "Antennenstandorte"
       },
       "five_g_count": {
-        "name": "5G antennas"
+        "name": "5G-Antennenstandorte"
       },
       "nearest_distance_m": {
-        "name": "Nearest antenna"
+        "name": "Nächste Antenne"
       },
       "operators_count": {
-        "name": "Operators present"
+        "name": "Netzbetreiber"
       }
     }
   }

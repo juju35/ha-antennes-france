@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Mobile Antennas France",
+        "title": "Mobiele antennes in Frankrijk",
+        "description": "Het punt en de straal om te volgen, hoogstens {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_m": "Radius (m)"
+          "location": "Gebied"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "De dienst reageert niet. Probeer het later opnieuw.",
+      "radius_too_large": "De straal is te groot: hoogstens {max}."
+    },
+    "abort": {
+      "already_configured": "Al geconfigureerd"
     }
   },
   "entity": {
     "sensor": {
       "antennas_count": {
-        "name": "Nearby antennas"
+        "name": "Antennelocaties"
       },
       "five_g_count": {
-        "name": "5G antennas"
+        "name": "5G-antennelocaties"
       },
       "nearest_distance_m": {
-        "name": "Nearest antenna"
+        "name": "Dichtstbijzijnde antenne"
       },
       "operators_count": {
-        "name": "Operators present"
+        "name": "Aanbieders"
       }
     }
   }
