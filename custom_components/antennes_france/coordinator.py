@@ -32,7 +32,11 @@ class AntennesCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         area = self.config_entry.data
         try:
             return await fetch_antennas(
-                async_get_clientsession(self.hass), area[CONF_LATITUDE], area[CONF_LONGITUDE], area[CONF_RADIUS]
+                self.hass,
+                async_get_clientsession(self.hass),
+                area[CONF_LATITUDE],
+                area[CONF_LONGITUDE],
+                area[CONF_RADIUS],
             )
         except ApiError as err:
             raise UpdateFailed(str(err)) from err

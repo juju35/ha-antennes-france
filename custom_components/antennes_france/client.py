@@ -7,6 +7,7 @@ from math import asin, cos, radians, sin, sqrt
 from typing import Any
 
 import aiohttp
+from homeassistant.core import HomeAssistant
 
 from .const import API_URL, MAX_BYTES, MAX_PAGES, PAGE, TIMEOUT
 
@@ -30,9 +31,12 @@ async def _read(session: aiohttp.ClientSession, url: str, params: Any = None) ->
         raise ApiError(f"{type(err).__name__} from the service") from err
 
 
-async def _read_json(session: aiohttp.ClientSession, url: str, params: Any = None) -> dict[str, Any]:
+async def _read_json(
+    hass: HomeAssistant, session: aiohttp.ClientSession, url: str, params: Any = None
+) -> dict[str, Any]:
+    """An answer weighs several MB: it is read outside the event loop."""
     try:
-        payload = json.loads(await _read(session, url, params))
+        payload = await hass.async_add_executor_job(json.loads, await _read(session, url, params))
     except ValueError as err:
         raise ApiError("The answer is not JSON") from err
     if not isinstance(payload, dict):
@@ -86,11 +90,14 @@ def summarize(records: list[dict[str, Any]], lat: float, lon: float) -> dict[str
     }
 
 
-async def fetch_antennas(session: aiohttp.ClientSession, lat: float, lon: float, radius: float) -> dict[str, Any]:
+async def fetch_antennas(
+    hass: HomeAssistant, session: aiohttp.ClientSession, lat: float, lon: float, radius: float
+) -> dict[str, Any]:
     """The systems in service around a point, page after page."""
     records: list[dict[str, Any]] = []
     for page in range(MAX_PAGES):
         payload = await _read_json(
+            hass,
             session,
             API_URL,
             [
@@ -109,4 +116,4 @@ async def fetch_antennas(session: aiohttp.ClientSession, lat: float, lon: float,
         records += found
         if len(found) < PAGE:
             break
-    return summarize(records, lat, lon)
+    return await hass.async_add_executor_job(summarize, records, lat, lon)

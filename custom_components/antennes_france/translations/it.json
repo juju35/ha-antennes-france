@@ -5,6 +5,7 @@
         "title": "Antenne mobili in Francia",
         "description": "Il punto e il raggio da seguire, al massimo {max}.",
         "data": {
+          "name": "Nome",
           "location": "Zona"
         }
       }

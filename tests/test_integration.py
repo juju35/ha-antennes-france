@@ -4,7 +4,7 @@ import json
 
 import pytest
 from homeassistant.config_entries import SOURCE_USER, ConfigEntryState
-from homeassistant.const import CONF_LATITUDE, CONF_LOCATION, CONF_LONGITUDE, CONF_RADIUS
+from homeassistant.const import CONF_LATITUDE, CONF_LOCATION, CONF_LONGITUDE, CONF_NAME, CONF_RADIUS
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
@@ -70,7 +70,9 @@ async def test_flow(hass, aioclient_mock) -> None:
     assert (default[CONF_LATITUDE], default[CONF_LONGITUDE]) == (hass.config.latitude, hass.config.longitude)
 
     async def submit(area):
-        return await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_LOCATION: area})
+        return await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_NAME: "Home", CONF_LOCATION: area}
+        )
 
     assert (await submit(AREA))["errors"] == {"base": "cannot_connect"}
     assert (await submit(AREA | {CONF_RADIUS: MAX_RADIUS_M + 1}))["errors"] == {"base": "radius_too_large"}
@@ -78,10 +80,10 @@ async def test_flow(hass, aioclient_mock) -> None:
     aioclient_mock.get(API_URL, **ANSWER)
     created = await submit(AREA)
     assert created["type"] is FlowResultType.CREATE_ENTRY
-    assert created["data"] == AREA
+    assert (created["title"], created["data"]) == ("Home", AREA)
 
     again = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
-    again = await hass.config_entries.flow.async_configure(again["flow_id"], {CONF_LOCATION: AREA})
+    again = await hass.config_entries.flow.async_configure(again["flow_id"], {CONF_NAME: "Again", CONF_LOCATION: AREA})
     assert again["reason"] == "already_configured"
 
 
@@ -98,3 +100,9 @@ async def test_diagnostics_do_not_tell_the_place(hass, aioclient_mock) -> None:
     assert '"last_update_success": true' in found
     for secret in ("latitude", "longitude", str(LAT), "ORANGE"):
         assert secret not in found
+
+
+async def test_areas_are_told_apart(hass) -> None:
+    MockConfigEntry(domain=DOMAIN, title="Mobile antennas").add_to_hass(hass)
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    assert result["data_schema"]({})[CONF_NAME] == "Mobile antennas 2"

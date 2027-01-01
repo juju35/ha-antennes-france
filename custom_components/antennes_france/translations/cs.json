@@ -5,6 +5,7 @@
         "title": "Mobilní antény ve Francii",
         "description": "Bod a poloměr ke sledování, nejvýše {max}.",
         "data": {
+          "name": "Název",
           "location": "Oblast"
         }
       }
