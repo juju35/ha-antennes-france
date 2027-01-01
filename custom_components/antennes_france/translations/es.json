@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Antenas móviles en Francia",
+        "description": "El punto y el radio que vigilar, {max} como máximo.",
+        "data": {
+          "name": "Nombre",
+          "location": "Zona"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "El servicio no responde. Inténtalo más tarde.",
+      "radius_too_large": "El radio es demasiado grande: {max} como máximo."
+    },
+    "abort": {
+      "already_configured": "Ya está configurado"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "antennas_count": {
+        "name": "Emplazamientos de antenas"
+      },
+      "five_g_count": {
+        "name": "Emplazamientos de antenas 5G"
+      },
+      "nearest_distance_m": {
+        "name": "Antena más cercana"
+      },
+      "operators_count": {
+        "name": "Operadores"
+      }
+    }
+  }
+}

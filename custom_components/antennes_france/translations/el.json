@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Κεραίες κινητής στη Γαλλία",
+        "description": "Το σημείο και η ακτίνα παρακολούθησης, έως {max}.",
+        "data": {
+          "name": "Όνομα",
+          "location": "Περιοχή"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Η υπηρεσία δεν απαντά. Δοκιμάστε αργότερα.",
+      "radius_too_large": "Η ακτίνα είναι πολύ μεγάλη: έως {max}."
+    },
+    "abort": {
+      "already_configured": "Έχει ήδη ρυθμιστεί"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "antennas_count": {
+        "name": "Θέσεις κεραιών"
+      },
+      "five_g_count": {
+        "name": "Θέσεις κεραιών 5G"
+      },
+      "nearest_distance_m": {
+        "name": "Πλησιέστερη κεραία"
+      },
+      "operators_count": {
+        "name": "Πάροχοι"
+      }
+    }
+  }
+}

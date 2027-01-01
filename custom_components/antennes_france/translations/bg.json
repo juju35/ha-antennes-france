@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Мобилни антени във Франция",
+        "description": "Точката и радиусът за следене, най-много {max}.",
+        "data": {
+          "name": "Име",
+          "location": "Район"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Услугата не отговаря. Опитайте по-късно.",
+      "radius_too_large": "Радиусът е твърде голям: най-много {max}."
+    },
+    "abort": {
+      "already_configured": "Вече е конфигурирано"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "antennas_count": {
+        "name": "Места с антени"
+      },
+      "five_g_count": {
+        "name": "Места с 5G антени"
+      },
+      "nearest_distance_m": {
+        "name": "Най-близка антена"
+      },
+      "operators_count": {
+        "name": "Оператори"
+      }
+    }
+  }
+}

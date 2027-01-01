@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mobilní antény ve Francii",
+        "description": "Bod a poloměr ke sledování, nejvýše {max}.",
+        "data": {
+          "name": "Název",
+          "location": "Oblast"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Služba neodpovídá. Zkuste to později.",
+      "radius_too_large": "Poloměr je příliš velký: nejvýše {max}."
+    },
+    "abort": {
+      "already_configured": "Již nakonfigurováno"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "antennas_count": {
+        "name": "Stanoviště antén"
+      },
+      "five_g_count": {
+        "name": "Stanoviště 5G antén"
+      },
+      "nearest_distance_m": {
+        "name": "Nejbližší anténa"
+      },
+      "operators_count": {
+        "name": "Operátoři"
+      }
+    }
+  }
+}

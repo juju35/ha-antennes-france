@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mobilās antenas Francijā",
+        "description": "Vērojamais punkts un rādiuss, ne vairāk kā {max}.",
+        "data": {
+          "name": "Nosaukums",
+          "location": "Apgabals"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Pakalpojums neatbild. Mēģiniet vēlāk.",
+      "radius_too_large": "Rādiuss ir pārāk liels: ne vairāk kā {max}."
+    },
+    "abort": {
+      "already_configured": "Jau konfigurēts"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "antennas_count": {
+        "name": "Antenu vietas"
+      },
+      "five_g_count": {
+        "name": "5G antenu vietas"
+      },
+      "nearest_distance_m": {
+        "name": "Tuvākā antena"
+      },
+      "operators_count": {
+        "name": "Operatori"
+      }
+    }
+  }
+}
