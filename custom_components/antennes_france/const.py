@@ -3,7 +3,7 @@
 from typing import Final
 
 DOMAIN: Final = "antennes_france"
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.0.1"
 
 API_URL: Final = "https://data.anfr.fr/d4c/api/records/1.0/search/"
 ATTRIBUTION: Final = "ANFR, mobile networks open data"
