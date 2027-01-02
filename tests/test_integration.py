@@ -8,6 +8,7 @@ from homeassistant.const import CONF_LATITUDE, CONF_LOCATION, CONF_LONGITUDE, CO
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.antennes_france.client import summarize
 from custom_components.antennes_france.const import API_URL, DOMAIN, MAX_RADIUS_M
 from custom_components.antennes_france.diagnostics import async_get_config_entry_diagnostics
 
@@ -106,3 +107,11 @@ async def test_areas_are_told_apart(hass) -> None:
     MockConfigEntry(domain=DOMAIN, title="Mobile antennas").add_to_hass(hass)
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
     assert result["data_schema"]({})[CONF_NAME] == "Mobile antennas 2"
+
+
+@pytest.mark.parametrize("place", ["nan,3", "45,inf", "91,3", "45,181"])
+def test_bad_location_does_not_hide_other_sites(place) -> None:
+    records = [_system(1, "A", "5G", place), _system(2, "B", "4G", "45,3")]
+    result = summarize(records, 45, 3)
+    assert result["nearest_distance_m"] == 0
+    assert result["antennas_count"] == 2

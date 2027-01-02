@@ -63,6 +63,8 @@ def _place(record: dict[str, Any]) -> tuple[float, float] | None:
         lat, lon = (float(v) for v in given)
     except (TypeError, ValueError):
         return None
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        return None
     return lat, lon
 
 

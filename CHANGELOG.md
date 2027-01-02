@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 - 2027-01-02
+
+### Fixes
+- A site with wrong coordinates no longer hides the distance of the others
+
 ## 1.0.1 - 2027-01-01
 
 ### Fixes
